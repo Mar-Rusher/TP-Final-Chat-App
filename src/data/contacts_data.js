@@ -28,8 +28,8 @@ const contacts = [
     {
         id: 1,
         user_id: 1,
-        name: 'Kermit',
-        profile_picture: 'https://lumiere-a.akamaihd.net/v1/images/character_themuppets_kermit_09279e8e.jpeg',
+        name: 'John',
+        profile_picture: 'https://api.dicebear.com/9.x/lorelei/svg?seed=John',
         last_connection: 'hoy 14:50',
         is_connected: false,
         messages: [
@@ -37,6 +37,7 @@ const contacts = [
                     id: 1,
                     content: 'Hola, que tal',
                     author_id: 1,
+                    author_name: "pepe",
                     created_at: 'hoy',
                     status: 'VIEWED'     
                 }
@@ -45,8 +46,8 @@ const contacts = [
     {
         id: 2,
         user_id: 2,
-        name: 'Sapo Pepe',
-        profile_picture: 'https://i.pinimg.com/736x/a9/73/26/a97326d0f7e8fc0a013c8744c9486e53.jpg',
+        name: 'Jane',
+        profile_picture: 'https://api.dicebear.com/9.x/lorelei/svg?seed=Jane',
         last_connection: 'hoy 18:10',
         is_connected: false,
         messages: [
@@ -54,6 +55,7 @@ const contacts = [
                     id: 2,
                     content: 'Todo bien',
                     author_id: 2,
+                    author_name: "pepe",
                     created_at: 'hoy',
                     status: 'VIEWED'     
                 }

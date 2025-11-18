@@ -1,30 +1,41 @@
-import React, { useEffect } from 'react'
-import {getContacts} from '../../services/ContactService'
-import contacts from '../../data/contacts_data'
+import React from 'react'
 import AddNewContact from '../AddNewContact/AddNewContact'
-import { Link } from 'react-router'
+import { Link, useParams } from 'react-router-dom'
+import './ChatList.css'
 
 const ChatList = ({ contacts, addNewContact }) => {
-  
-  
-    return (
-    <div>
-        {
-            contacts.map(
-                (contact) => {
-                    return (
-                        <Link>
-                            <img width={'50px'} src={contact.profile_picture}/>
-                            <h2>{contact.name}</h2>
-                            <span>Ultima conexion: {contact.last_connection}</span>
-                            <br />
-                            <hr />
-                        </Link>
-                    )
-                }
-            )
-        }
+
+  const { chat_id } = useParams()
+
+  return (
+    <div className="chatlist-container">
+
+      {/* FORM FIJO ARRIBA */}
+      <div className="add-contact-fixed">
         <AddNewContact addNewContact={addNewContact} />
+      </div>
+
+      {/* LISTA CON SCROLL */}
+      <div className="contact-list-scroll">
+        {contacts.map(contact => {
+          const isActive = Number(chat_id) === Number(contact.id)
+
+          return (
+            <Link
+              key={contact.id}
+              to={`/chat/${contact.id}`}
+              className={isActive ? "contact-item active" : "contact-item"}
+              style={{ display: 'block', textDecoration: 'none', color: 'inherit' }}
+            >
+              <img width={'50px'} src={contact.profile_picture} alt={contact.name} />
+              <h2>{contact.name}</h2>
+              <span>Última conexión: {contact.last_connection}</span>
+              <hr />
+            </Link>
+          )
+        })}
+      </div>
+
     </div>
   )
 }

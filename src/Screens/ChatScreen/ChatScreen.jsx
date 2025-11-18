@@ -1,86 +1,157 @@
 import React, { useEffect, useState } from 'react'
 import ChatList from '../../Components/ChatList/ChatList'
 import { getContacts } from '../../services/ContactService'
-import { useParams } from 'react-router'
+import { useParams } from 'react-router-dom'
 import ChatDetail from '../../Components/ChatDetail/ChatDetail'
+import './ChatScreen.css'
 
 const ChatScreen = () => {
 
   const [contacts, setContacts] = useState(null)
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const [ chatDetail, setChatDetail ] = useState(null)
-  const {chat_id} = useParams()
+  const [chatDetail, setChatDetail] = useState(null)
+  const { chat_id } = useParams()
+
+
   
-    function loadContacts () {
-      setLoading(true)
-      setTimeout(
-        () => {
-          const contacts = getContacts()
-          setContacts(contacts)
-          setLoading(false)
-        },
-        2000
-      )
-      
-      
+  // Cargar contactos (solo la primera vez)
+  function loadContacts() {
+    setLoading(true)
+
+    setTimeout(() => {
+      const contacts = getContacts()
+      setContacts(contacts)
+      setLoading(false)
+    }, 2000)
+  }
+
+
+  function addNewContact(newContact) {
+    // Asegurate de completar todos los campos necesarios aquí si falta alguno
+    const contactToAdd = {
+      ...newContact,
+      is_connected: true,
+      user_id: contacts.length + 1,  // si usas user_id igual que id
+      messages: []
     }
 
-    function addNewContact (name){
-      const new_contact = {
-        id: contacts.length + 1,
-        user_id: contacts.length + 1,
-        name: name,
-        profile_picture: 'https://lumiere-a.akamaihd.net/v1/images/character_themuppets_kermit_09279e8e.jpeg',
-        last_connection: 'ahora',
-        is_connected: true
-      }
-      setContacts(
-        (prev_state) => {
-          return [...prev_state, new_contact]
-        }
-      )
-    }
+    setContacts(prev => [...prev, contactToAdd])
+  }
 
-    function loadChatDetail () {
-      if(chat_id){
-        const chat_selected = 
-        contacts.find(contact => Number(contact.id) === chat_id)
-        setChatDetail(chat_selected)
-      }
 
-    }
 
-    /*Queremos que se cargue loadContacts solamente una vez */
-    useEffect(
-      loadContacts,
-      []
+
+  // Crear nuevo mensaje EN EL CHAT SELECCIONADO
+  function createNewMessage(message) {
+
+    // obtener contacto actualizado
+    const current = contacts.find(
+      c => Number(c.id) === Number(chat_id)
     )
 
-    /*Cada vez que cambie la ruta revisar el chat seleccionado */
-    useEffect(
-      loadChatDetail,
-      [chat_id]
+    const new_message = {
+      id: current.messages.length + 1,
+      content: message,
+      author_id: 50,
+      author_name: 'Cosme Fulanito',
+      created_at: 'Hoy',
+      status: 'VIEWED'
+    }
+
+    // actualizar solo el chat seleccionado
+    setContacts(prev =>
+      prev.map(chat =>
+        Number(chat.id) === Number(chat_id)
+          ? { ...chat, messages: [...chat.messages, new_message] }
+          : chat
+      )
     )
+
+    // respuesta automática despues de 2 segundos
+    setTimeout(() => sendAutomaticMessage(Number(chat_id)), 2000)
+  }
+
+
+  // Respuesta automática usando datos ACTUALIZADOS
+  function sendAutomaticMessage(contactId) {
+
+  setContacts(prev => {
+    const current = prev.find(
+      c => Number(c.id) === Number(contactId)
+    )
+
+    const new_message = {
+      id: current.messages.length + 1,
+      content: 'Tu mensaje fue recibido',
+      author_id: current.user_id,
+      author_name: current.name,
+      created_at: 'Hoy',
+      status: 'VIEWED'
+    }
+
+    return prev.map(chat =>
+      Number(chat.id) === Number(contactId)
+        ? { ...chat, messages: [...chat.messages, new_message] }
+        : chat
+    )
+  })
+  }
+
+
+  // Cargar chatDetail cuando cambia la URL
+  function loadChatDetail() {
+    if (contacts && chat_id) {
+      const chat_selected = contacts.find(
+        contact => Number(contact.id) === Number(chat_id)
+      )
+      setChatDetail(chat_selected)
+    }
+  }
+
+
+  
+  // cargar contactos UNA sola vez
+  useEffect(loadContacts, [])
+
+  // cuando cambia chat_id O contacts → actualizar chatDetail
+  useEffect(loadChatDetail, [chat_id, contacts])
+
+
+  
 
   return (
-    <div>
-      {/* Panel izquierda con lista de contactos
-      */ }
-      {
-        loading
-        ? <span>Cargando contactos....</span>
-        : contacts && <ChatList contacts={contacts} addNewContact={addNewContact}/>
-      }
-      {
-        !loading && (!chat_id
-        ? <h2>Aun no has seleccionado ningun chat</h2>
-        : <ChatDetail chatDetail={chatDetail} />
-        )
-      }
-      
+    <div className="chat-layout">
 
-      {/* Panel drecho con el detalle del contacto*/}
+      {/* PANEL IZQUIERDO */}
+      <div className="chat-left">
+        <div className="left-fixed-header">
+        {/* Aquí estará AddNewContact */}
+        {loading
+          ? <span>Cargando contactos…</span>
+          : contacts &&
+            <ChatList
+              contacts={contacts}
+              addNewContact={addNewContact}
+            />
+        }
+        </div>
+        <div className="left-scroll"></div>
+        
+      </div>
+
+      {/* PANEL DERECHO */}
+      <div className="chat-right">
+        {!loading && (
+          !chat_id
+            ? <h2>Aún no has seleccionado ningún chat</h2>
+            : chatDetail &&
+              <ChatDetail
+                chatDetail={chatDetail}
+                createNewMessage={createNewMessage}
+              />
+        )}
+      </div>
+
     </div>
   )
 }
