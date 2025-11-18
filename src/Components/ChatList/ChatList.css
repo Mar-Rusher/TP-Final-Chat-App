@@ -1,30 +1,29 @@
-/* PANEL IZQUIERDO */
+/* Panel izquierdo */
 .chatlist-container {
     display: flex;
     flex-direction: column;
     height: 100%;
 }
 
-/* Lista scrolleable */
+/* Scroll lista contactos */
 .contact-list-scroll {
     flex: 1;
     overflow-y: auto;
     padding: 10px;
 }
 
-/* Ítems */
+/* Items de la lista */
 .contact-item {
-    padding: 2px;
+    padding: 6px 10px;
     border-radius: 10px;
-    display: block;              /* <— movido desde inline */
-    text-decoration: none;       /* <— movido desde inline */
-    color: inherit;              /* <— movido desde inline */
+    text-decoration: none;
+    color: inherit;
     background: #f7f7f7;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     transition: background 0.2s ease;
     display: flex;
-    flex-direction: column;
-    gap: 4px;
+    align-items: center;
+    gap: 10px;
 }
 
 .contact-item:hover {
@@ -35,7 +34,86 @@
     background: #d7f1ff;
 }
 
-/* Imagen redonda */
-.contact-item img {
+/* Avatar */
+.contact-item img,
+.contact-avatar {
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Texto */
+.contact-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.contact-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.contact-last {
+    font-size: 0.75rem;
+    color: #666;
+}
+
+
+
+/* ───────────────────────────
+   Responsive — Tablets
+──────────────────────────── */
+@media (max-width: 1024px) {
+    .contact-item {
+        padding: 6px 8px;
+        gap: 8px;
+    }
+
+    .contact-item img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .contact-name {
+        font-size: 0.9rem;
+    }
+
+    .contact-last {
+        font-size: 0.7rem;
+    }
+}
+
+
+
+/* ───────────────────────────
+   Responsive — moviles
+──────────────────────────── */
+@media (max-width: 768px) {
+
+    
+    .contact-item {
+        padding: 5px 8px;
+        margin-bottom: 4px;
+        gap: 8px;
+    }
+
+    .contact-item img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .contact-name {
+        font-size: 0.85rem;
+    }
+
+    .contact-last {
+        font-size: 0.7rem;
+    }
+
+    .contact-list-scroll {
+        padding: 6px;
+    }
 }

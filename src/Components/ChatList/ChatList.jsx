@@ -21,10 +21,14 @@ const ChatList = ({ contacts, clearSearch }) => {
               className={isActive ? "contact-item active" : "contact-item"}
               onClick={clearSearch} 
             >
-              <img width={'50px'} src={contact.profile_picture} alt={contact.name} />
-              <h2>{contact.name}</h2>
-              <span>Última conexión: {contact.last_connection}</span>
-              <hr />
+              <div className="contact-row">
+                <img className="contact-avatar" src={contact.profile_picture} alt={contact.name} />
+
+                <div className="contact-text">
+                  <span className="contact-name">{contact.name}</span>
+                  <span className="contact-last">{contact.last_connection}</span>
+                </div>
+              </div>
             </Link>
           )
         })}
