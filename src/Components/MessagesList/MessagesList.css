@@ -2,7 +2,7 @@
     padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 14px; /* menos separación, más estilo WhatsApp */
+    gap: 14px; 
     background: #f5f7fa;
     height: 100%;
     overflow-y: auto;
@@ -13,7 +13,7 @@
     max-width: 75%;
     padding: 12px 18px;
     border-radius: 18px;
-    font-size: 15px;
+    font-size: 20px;
     line-height: 1.4;
     position: relative;
     box-shadow: 0 2px 5px rgba(0,0,0,0.06);
@@ -23,7 +23,8 @@
 .msg-me {
     align-self: flex-end;
     background: #d1f8c9;
-    border-bottom-right-radius: 6px; /* toque más moderno */
+    border-bottom-right-radius: 6px;
+    
 }
 
 /* MENSAJES DE ELLOS (lado izquierdo) */
@@ -32,13 +33,16 @@
     background: #ffffff;
     border: 1px solid #e8e8e8;
     border-bottom-left-radius: 6px;
+    
 }
 
 /* TEXTO DEL MENSAJE */
 .msg-content {
     margin: 0;
-    font-size: 15px;
+    font-size: 18px;
     color: #333;
+    padding-left: 30px;
+    padding-right: 30px;
 }
 
 /* HORARIO */

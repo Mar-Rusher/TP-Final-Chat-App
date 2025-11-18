@@ -8,10 +8,10 @@ const AddNewContact = ({ addNewContact }) => {
     const formulario = event.target 
     const name_value = formulario.name.value
 
-    // 🔥 GENERAR AVATAR AUTOMÁTICAMENTE (DiceBear)
+    //GENERAR AVATAR AUTOMÁTICAMENTE (DiceBear)
     const avatarUrl = `https://api.dicebear.com/9.x/lorelei/svg?seed=${encodeURIComponent(name_value)}`
 
-    // 🔥 ENVIAR OBJETO COMPLETO AL COMPONENTE PADRE
+    //ENVIAR OBJETO COMPLETO AL COMPONENTE PADRE
     addNewContact({
       id: Date.now(),
       name: name_value,
@@ -27,7 +27,6 @@ const AddNewContact = ({ addNewContact }) => {
       <h3 className="new-contact-title">Nuevo contacto</h3>
 
       <div className="new-contact-field">
-        <label htmlFor="name">Nombre</label>
         <input 
           name="name" 
           id="name" 

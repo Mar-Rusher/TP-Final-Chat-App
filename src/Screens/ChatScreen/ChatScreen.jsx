@@ -27,7 +27,7 @@ const ChatScreen = () => {
 
 
   function addNewContact(newContact) {
-    // Asegurate de completar todos los campos necesarios aquí si falta alguno
+    // completar todos los campos necesarios aquí si falta alguno
     const contactToAdd = {
       ...newContact,
       is_connected: true,
