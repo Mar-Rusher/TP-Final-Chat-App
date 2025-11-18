@@ -3,6 +3,8 @@ import ChatList from '../../Components/ChatList/ChatList'
 import { getContacts } from '../../services/ContactService'
 import { useParams } from 'react-router-dom'
 import ChatDetail from '../../Components/ChatDetail/ChatDetail'
+import AddNewContact from '../../Components/AddNewContact/AddNewContact'
+import SearchBar from '../../Components/SearchBar/SearchBar'
 import './ChatScreen.css'
 
 const ChatScreen = () => {
@@ -12,7 +14,19 @@ const ChatScreen = () => {
   const [chatDetail, setChatDetail] = useState(null)
   const { chat_id } = useParams()
 
+  const [searchTerm, setSearchTerm] = useState("")
 
+  function handleSearch(value) {
+    setSearchTerm(value.toLowerCase());
+  }
+
+  const filteredContacts = contacts
+    ? contacts.filter(c => c.name.toLowerCase().includes(searchTerm))
+    : []
+
+  function clearSearch() {
+  setSearchTerm("");
+  }
   
   // Cargar contactos (solo la primera vez)
   function loadContacts() {
@@ -122,22 +136,34 @@ const ChatScreen = () => {
   return (
     <div className="chat-layout">
 
-      {/* PANEL IZQUIERDO */}
       <div className="chat-left">
-        <div className="left-fixed-header">
-        {/* Aquí estará AddNewContact */}
-        {loading
-          ? <span>Cargando contactos…</span>
-          : contacts &&
-            <ChatList
-              contacts={contacts}
-              addNewContact={addNewContact}
-            />
-        }
-        </div>
-        <div className="left-scroll"></div>
-        
+
+          {/* Barra de búsqueda */}
+          <SearchBar onSearch={handleSearch} />
+
+            {/* Lista scrolleable */}
+            <div className="left-scroll">
+              {loading ? (
+                <span>Cargando contactos…</span>
+              ) : (
+                contacts && (
+                  <ChatList
+                    contacts={filteredContacts}
+                    clearSearch={clearSearch} 
+                  />
+                )
+              )}
+            </div>
+
+          {/* Formulario sticky abajo */}
+          <div className="left-add-sticky">
+            {!loading && (
+              <AddNewContact addNewContact={addNewContact} />
+            )}
+          </div>
+
       </div>
+      
 
       {/* PANEL DERECHO */}
       <div className="chat-right">

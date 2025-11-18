@@ -1,38 +1,37 @@
 .new-contact-form {
   background: #ffffff;
-  padding: 18px;
-  border-radius: 14px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  padding: 10px 12px;
+  border-top: 1px solid #ddd;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: 12px;
+  gap: 10px;
 }
 
 .new-contact-title {
-  font-size: 1.1rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  margin: 0;
-  color: #333;
+  margin: 0 0 4px 0;
+  text-align: center;
+  color: #444;
 }
 
 .new-contact-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .new-contact-field label {
-  font-size: 0.9rem;
+  font-size: 0.75rem;
   color: #555;
 }
 
 .new-contact-field input {
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid #ddd;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
   outline: none;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
 }
 
 .new-contact-field input:focus {
@@ -41,15 +40,15 @@
 }
 
 .new-contact-btn {
-  padding: 10px 14px;
-  margin-top: 4px;
+  padding: 7px 10px;
+  margin-top: 2px;
   border: none;
   background: #33d4ff;
   color: white;
-  border-radius: 12px;
+  border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
-  transition: background 0.2s ease-in-out;
+  font-size: 0.85rem;
 }
 
 .new-contact-btn:hover {

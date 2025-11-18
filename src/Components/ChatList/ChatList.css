@@ -1,19 +1,8 @@
-/* Contenedor general del panel izquierdo */
+/* PANEL IZQUIERDO */
 .chatlist-container {
     display: flex;
     flex-direction: column;
     height: 100%;
-    
-}
-
-/* Formulario fijo arriba */
-.add-contact-fixed {
-    padding: 10px;
-    background: #fff;
-    border-bottom: 1px solid #ddd;
-    position: sticky;
-    top: 0;
-    z-index: 10;
 }
 
 /* Lista scrolleable */
@@ -27,12 +16,15 @@
 .contact-item {
     padding: 2px;
     border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    display: block;              /* <— movido desde inline */
+    text-decoration: none;       /* <— movido desde inline */
+    color: inherit;              /* <— movido desde inline */
     background: #f7f7f7;
     margin-bottom: 10px;
     transition: background 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
 .contact-item:hover {
@@ -43,7 +35,7 @@
     background: #d7f1ff;
 }
 
-/* Imagen + texto */
+/* Imagen redonda */
 .contact-item img {
     border-radius: 50%;
 }
