@@ -13,7 +13,6 @@ const ChatScreen = () => {
   const [loading, setLoading] = useState(false)
   const [chatDetail, setChatDetail] = useState(null)
   const { chat_id } = useParams()
-
   const [searchTerm, setSearchTerm] = useState("")
 
   function handleSearch(value) {
@@ -53,9 +52,7 @@ const ChatScreen = () => {
   }
 
 
-
-
-  // Crear nuevo mensaje EN EL CHAT SELECCIONADO
+  // Crear nuevo mensaje en el chat seleccionado
   function createNewMessage(message) {
 
     // obtener contacto actualizado
@@ -89,26 +86,26 @@ const ChatScreen = () => {
   // Respuesta automática usando datos ACTUALIZADOS
   function sendAutomaticMessage(contactId) {
 
-  setContacts(prev => {
-    const current = prev.find(
-      c => Number(c.id) === Number(contactId)
-    )
+    setContacts(prev => {
+      const current = prev.find(
+        c => Number(c.id) === Number(contactId)
+      )
 
-    const new_message = {
-      id: current.messages.length + 1,
-      content: 'Tu mensaje fue recibido',
-      author_id: current.user_id,
-      author_name: current.name,
-      created_at: 'Hoy',
-      status: 'VIEWED'
-    }
+      const new_message = {
+        id: current.messages.length + 1,
+        content: 'Tu mensaje fue recibido',
+        author_id: current.user_id,
+        author_name: current.name,
+        created_at: 'Hoy',
+        status: 'VIEWED'
+      }
 
-    return prev.map(chat =>
-      Number(chat.id) === Number(contactId)
-        ? { ...chat, messages: [...chat.messages, new_message] }
-        : chat
-    )
-  })
+      return prev.map(chat =>
+        Number(chat.id) === Number(contactId)
+          ? { ...chat, messages: [...chat.messages, new_message] }
+          : chat
+      )
+    })
   }
 
 
