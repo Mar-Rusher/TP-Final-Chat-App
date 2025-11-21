@@ -1,16 +1,50 @@
-# React + Vite
+# Chat App (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Proyecto desarrollado en **React JS** usando **Vite** y **CSS nativo**. Es una aplicación de chat básica sin backend ni comunicación en tiempo real; todo funciona directamente en el navegador.
 
-Currently, two official plugins are available:
+## Objetivo del Proyecto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Practicar el uso de **componentes**, **estados**, **props** y la estructura básica de una aplicación React. El proyecto también busca reforzar conceptos de diseño responsive y una experiencia de usuario simple y clara.
 
-## React Compiler
+## Descripción
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+La aplicación simula un chat con dos secciones principales: una lista de contactos y una pantalla de conversación. Incluye contactos iniciales y permite agregar nuevos mediante un formulario. Cada contacto recibe un avatar generado desde una API gratuita.
 
-## Expanding the ESLint configuration
+## Funcionalidades
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* Lista de contactos en el panel izquierdo.
+* Buscador para filtrar por nombre.
+* Formulario para agregar contactos.
+* Avatares generados automáticamente.
+* Conversación con burbujas de chat.
+* Respuesta automática luego de 2 segundos.
+* Disponible online para pruebas gracias al deploy en Vercel.
+
+## Instalación
+
+```
+git clone <URL-del-repo>
+cd <carpeta-del-repo>
+npm install
+npm run dev
+```
+
+Abrir en: `http://localhost:5173/`
+
+## Uso
+
+1. Seleccionar un contacto de la lista.
+2. Al hacerlo, se abre la conversación a la derecha.
+3. Escribir un mensaje en el formulario ubicado abajo en el panel derecho.
+4. La app responde automáticamente tras 2 segundos.
+5. Filtrar contactos usando el buscador.
+6. Agregar nuevos contactos usando el formulario ubicado en la parte inferior del panel izquierdo.
+
+## Mejoras Futuras
+
+* Agregar backend para guardar conversaciones.
+* Implementar WebSockets para chat en tiempo real.
+* Estados de "en línea" y "escribiendo...".
+* Editar o eliminar contactos.
+* Enviar imágenes o emojis.
+* Agregar modo claro/oscuro.
